@@ -19,6 +19,8 @@ Stop the server with Ctrl+C.
 
 ## Rules
 
+![A clear route lets the arrow leave. A blocked route costs one chance. Removing the blocking arrow opens the path.](docs/architecture.svg)
+
 - Follow the arrowhead to see which way a path exits. A different arrow
   occupying the continuation blocks the move.
 - Each round starts with three chances. A blocked move costs one. Losing

@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="774" viewBox="0 0 960 774" role="img" aria-labelledby="title description">
+  <title id="title">Project Falcon move rules</title>
+  <desc id="description">Follow the selected arrow toward the edge. A clear route lets the arrow slide away without spending a chance. On the right an orange arrow blocks that route, so the chosen arrow stays and the player loses one chance. Removing the orange arrow opens the route shown on the left. Losing the last chance restarts the round with three chances. Clear three rounds to win.</desc>
+  <defs>
+    <style>
+      text { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; text-anchor: middle; }
+      .heading { font-size: 29px; font-weight: 700; letter-spacing: -.6px; }
+      .label { font-size: 24px; font-weight: 650; letter-spacing: -.3px; }
+      .detail { font-size: 20px; font-weight: 400; fill: #c0cfe2; }
+      .route { font-size: 19px; font-weight: 600; }
+      .ink { fill: #f1f5fc; }
+      .teal { fill: #57e0cb; }
+      .blue { fill: #8eb5ff; }
+      .orange { fill: #ffad79; }
+      .reverse { fill: #10213a; }
+      .terminal { fill: #dae8fa; }
+      .line { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+      .feedback { fill: none; stroke: #ffad79; stroke-dasharray: 8 8; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+    <!-- A face of the first cube, with the same six-by-six cell grid on both sides. -->
+    <g id="face" stroke-linejoin="round">
+      <path d="M181 214l204 42-66 120-204-42Z" fill="#1c324b" stroke="#6d8bac" stroke-width="2"/>
+      <path d="M115 334l204 42v29l-204-42Z" fill="#172940" stroke="#486481" stroke-width="2"/>
+      <path d="M319 376l66-120v29l-66 120Z" fill="#263e58" stroke="#6d8bac" stroke-width="2"/>
+      <g fill="none" stroke="#426282" stroke-width="1.3">
+        <path d="M215 221l-66 120v29M249 228l-66 120v29M283 235l-66 120v29M317 242l-66 120v29M351 249l-66 120v29"/>
+        <path d="M170 234l204 42v29M159 254l204 42v29M148 274l204 42v29M137 294l204 42v29M126 314l204 42v29"/>
+      </g>
+      <!-- The dim arrow sits behind the selected path. -->
+      <path d="M205.5 341.5l102 21 11-20-130-27" fill="none" stroke="#7292b7" stroke-width="5" stroke-linecap="round"/>
+      <path d="M180 314l17-4-3 14Z" fill="#7292b7"/>
+    </g>
+    <g id="choice">
+      <circle cx="171.5" cy="334.5" r="6.5"/>
+      <path d="M171.5 334.5l-34-7 22-40 28 6" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M200 296l-19-14-4 20Z" stroke="none"/>
+    </g>
+  </defs>
+  <rect x="1" y="1" width="958" height="772" rx="24" fill="#101b2a" stroke="#304157" stroke-width="2"/>
+
+  <path class="line" stroke-width="3" stroke="#57e0cb" d="M444 81v6q0 17-17 17H270q-20 0-20 20v5"/>
+  <path class="teal" d="M243 125h14l-7 12Z"/>
+  <path class="line" stroke-width="3" stroke="#8eb5ff" d="M516 81v6q0 17 17 17h157q20 0 20 20v5"/>
+  <path class="blue" d="M703 125h14l-7 12Z"/>
+  <rect class="terminal" x="314" y="24" width="332" height="60" rx="30"/>
+  <path d="M344 64h11V46h21m-8-8 9 8-9 8" fill="none" stroke="#098678" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <text class="label reverse" x="503" y="62">Choose an arrow</text>
+
+  <!-- Round one, after the crossing path has been removed. -->
+  <text class="heading teal" x="250" y="166">Open route</text>
+  <text class="detail" x="250" y="194">Every cell ahead is clear.</text>
+  <use xlink:href="#face"/>
+  <use xlink:href="#choice" fill="#57e0cb" stroke="#57e0cb"/>
+  <path d="M207 297.5l167 34.5" fill="none" stroke="#57e0cb" stroke-width="4" stroke-dasharray="7 8" stroke-linecap="round"/>
+  <path class="teal" d="M387 335l-20-14-4 20Z"/>
+  <g transform="translate(335 244)">
+    <circle r="21" fill="#103633" stroke="#57e0cb" stroke-width="2"/>
+    <path d="M-9 0l6 6L10-7" fill="none" stroke="#57e0cb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Same face before the crossing path is removed. -->
+  <text class="heading blue" x="710" y="166">Blocked route</text>
+  <text class="detail" x="710" y="194">The orange arrow occupies the next cell.</text>
+  <g transform="translate(460 0)">
+    <use xlink:href="#face"/>
+    <use xlink:href="#choice" fill="#8eb5ff" stroke="#8eb5ff"/>
+    <path d="M205 297l14 3" fill="none" stroke="#8eb5ff" stroke-width="4" stroke-dasharray="4 5" stroke-linecap="round"/>
+    <path d="M227.5 301.5l34 7 11-20-30-6" fill="none" stroke="#ffad79" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="orange" d="M231 280l21-6-4 20Z"/>
+    <circle cx="227.5" cy="301.5" r="13" fill="none" stroke="#ffad79" stroke-width="2" opacity=".7"/>
+    <circle cx="227.5" cy="301.5" r="6.5" fill="#ffad79"/>
+    <g transform="translate(335 244)">
+      <circle r="21" fill="#3c2d29" stroke="#ffad79" stroke-width="2"/>
+      <path d="M-7-7L7 7M-7 7L7-7" fill="none" stroke="#ffad79" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <rect x="64" y="430" width="372" height="98" rx="14" fill="#103633" stroke="#347d74" stroke-width="1.5"/>
+  <text class="label ink" x="250" y="466">The arrow slides away</text>
+  <g fill="#57e0cb"><circle cx="125" cy="499" r="7"/><circle cx="146" cy="499" r="7"/><circle cx="167" cy="499" r="7"/></g>
+  <text class="detail" x="285" y="505">Keep every chance</text>
+  <rect x="524" y="430" width="372" height="98" rx="14" fill="#192e50" stroke="#466a9d" stroke-width="1.5"/>
+  <text class="label ink" x="710" y="466">The arrow stays</text>
+  <g fill="#8eb5ff"><circle cx="585" cy="499" r="7"/><circle cx="606" cy="499" r="7"/></g>
+  <circle cx="627" cy="499" r="6.5" fill="none" stroke="#ffad79" stroke-width="2.5"/>
+  <text class="detail" x="746" y="505">Lose one chance</text>
+
+  <path class="line" stroke-width="3" stroke="#57e0cb" d="M250 529v29"/>
+  <path class="teal" d="M243 554h14l-7 12Z"/>
+  <text class="heading ink" x="250" y="598">Clear the shape</text>
+  <text class="detail" x="250" y="629">Remove every arrow to advance.</text>
+  <path class="line" stroke-width="3" stroke="#c1d4ea" d="M250 648v32"/>
+  <path fill="#c1d4ea" d="M243 677h14l-7 12Z"/>
+  <rect class="terminal" x="70" y="694" width="360" height="56" rx="28"/>
+  <path d="M109 708h19v8q0 10-9.5 12-9.5-2-9.5-12Zm0 3h-7q0 12 10 12m16-12h7q0 12-10 12m-6.5 5v7m-8 0h16" fill="none" stroke="#10213a" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="label reverse" x="274" y="730">Clear round 3 to win</text>
+
+  <path class="feedback" d="M710 529v29"/>
+  <path class="orange" d="M703 554h14l-7 12Z"/>
+  <text class="heading orange" x="710" y="598">Try another arrow</text>
+  <text class="detail" x="710" y="629">Clear the orange arrow first</text>
+  <text class="detail" x="710" y="655">to open the blue arrow’s route.</text>
+  <text class="route orange" x="710" y="703">Out of chances?</text>
+  <text class="detail" x="710" y="732">Restart this round with three.</text>
+  <path class="feedback" d="M803 696h104q23 0 23-23V77q0-23-23-23H660"/>
+  <path class="orange" d="M661 47v14l-12-7Z"/>
+</svg>
